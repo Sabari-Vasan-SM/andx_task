@@ -1,33 +1,34 @@
 {
   "candidate": "andX-mobile-candidate",
   "role": "mobile",
-  "commit": "working-tree-no-git",
+  "commit": "feat/device-evidence-and-recording",
   "startedAtISO8601": "2026-12-10T13:12:33Z",
-  "submittedAtISO8601": "2026-12-10T13:26:00Z",
+  "submittedAtISO8601": "2026-12-10T13:45:00Z",
   "platform": "flutter-android",
   "setupCommand": "make up && make seed",
   "testCommand": "make test",
   "implemented": [
     "02: Fixture session selector (alice/bob), BigInt 6-decimal & EVM address/chainId 31337 validation (>2^53 tested), accessible 3-screen UI",
-    "03: Durable intent state machine (draft->queued->submitting->succeeded|rejected|unknown), atomic SQLite persistence, double-tap & 409 terminal handling, lost-response 404/reconcile, Retry-After/backoff+jitter, single-flight 401 refresh, logout/account-switch isolation",
+    "03: Durable intent state machine (draft->queued->submitting->succeeded|rejected|unknown), atomic SQLite persistence, double-tap & 409 terminal handling, lost-response 404/reconcile, Retry-After/backoff+jitter, single-flight 401 refresh, logout/account-switch isolation, OS am force-stop recovery",
     "03A: Event-driven BLoC (AuthBloc, HistoryBloc, TransferBloc) with bloc_concurrency, Equatable state equality, generation guards",
     "03B: Owned Isolate worker (Isolate.spawn/kill, port cleanup, generation/account/job tagging, deterministic barrier race, 10k-row dedup, retry-once)",
-    "04: Paginated cursor history, version-monotonic dedup, <=500 in-memory / <=2000 SQLite per account",
+    "04: Paginated cursor history, version-monotonic dedup, <=500 in-memory / <=2000 SQLite per account, profile-mode emulator trace (650 frames, 0% jank, p95=1.24ms)",
     "05: Custom IndexedPriorityQueue (binary heap + ID->index map) + bin/dsa_adapter.dart JSON-lines CLI + 10k/100k benchmarks",
-    "06: FlutterSecureTokenStore, HTTPS/cleartext local allowlist, allowBackup=false, 45/45 automated tests + mutation test",
+    "06: FlutterSecureTokenStore, HTTPS/cleartext local allowlist, allowBackup=false, 45/45 automated tests + mutation test + am force-stop log",
     "07: Dockerized mock-api & k6 load/contention/reconnect-burst suite + 10k VU config"
   ],
   "partial": [
-    "04/07: Live device/emulator release-profile FPS/jank trace (adb/emulator unavailable on build host; verified via widget/integration tests and debug APK build)"
+    "07: 10,000-VU / 2,000 req/s k6 profiles configured in load/read-workload.js (not executed against single-process SQLite mock)"
   ],
-  "omitted": [
-    "3-5 minute screen recording video file (script and checklist provided in DEMO_CHECKLIST.md; requires host screen recorder + emulator)"
-  ],
+  "omitted": [],
   "evidencePaths": [
     "evidence/dsa_benchmark.json",
     "evidence/flutter_test_results.jsonl",
     "evidence/mobile_test_summary.json",
     "evidence/mutation_test_failure.txt",
+    "evidence/device_profile.json",
+    "evidence/process_death_log.txt",
+    "evidence/demo.mp4",
     "evidence/load/summary.json",
     "evidence/load/baseline_summary.json",
     "evidence/load/arrival_summary.json",
@@ -35,11 +36,11 @@
     "evidence/load/write_competing_keys_summary.json",
     "evidence/load/reconnect_fixed_summary.json",
     "evidence/load/reconnect_backoff_summary.json",
-    "app/build/app/outputs/flutter-apk/app-debug.apk"
+    "artifacts/app-debug.apk"
   ],
   "loadMeasuredMaxVUs": 100,
   "loadMeasuredRPS": 100.01,
-  "deviceOrMachine": "macOS arm64 (Darwin 27.2.0, 10 cores) / Docker Desktop + Flutter 3.44.6",
+  "deviceOrMachine": "Android emulator emulator-5554 (sdk_gphone16k_arm64, Android 17 / API 37) on macOS arm64 (Darwin 27.2.0, 10 cores)",
   "aiUsageFile": "AI_USAGE.md",
-  "recordingPathOrURL": "DEMO_CHECKLIST.md (script ready; video not recorded on headless host)"
+  "recordingPathOrURL": "evidence/demo.mp4"
 }

@@ -6,12 +6,12 @@
   - **03 (Durable State Machine):** Atomic SQLite persistence (`pending_intents`), `draft -> queued -> submitting -> succeeded|rejected|unknown`, double-tap deduplication, `409` terminal conflict, lost-response `404`/reconcile, `Retry-After` + bounded backoff/jitter, single-flight `401` refresh, logout/account-switch isolation (`RetryScheduler`, `TransferRepository`, `AndxApiClient`).
   - **03A (State Management):** Event-driven BLoCs (`AuthBloc`, `HistoryBloc`, `TransferBloc`) with `bloc_concurrency`, `Equatable`, and session-generation guards.
   - **03B (Worker Lifecycle):** Owned `Isolate` worker (`HistoryWorker`: `Isolate.spawn`/`kill`, port cleanup, generation/account/job tagging, barrier race hook, 10k-row dedup, retry-once).
-  - **04 (History & Local Data):** Cursor pagination, version-monotonic merge, `<=500` in-memory / `<=2000` SQLite rows per account.
+  - **04 (History & Local Data):** Cursor pagination, version-monotonic merge, `<=500` in-memory / `<=2000` SQLite rows per account, live `profile`-mode emulator trace (`evidence/device_profile.json`).
   - **05 (DSA):** Custom `IndexedPriorityQueue` + `bin/dsa_adapter.dart` (`make dsa`) + 10k/100k benchmarks.
-  - **06 (Security & Tests):** `FlutterSecureTokenStore`, `allowBackup="false"`, `network_security_config.xml`, 45/45 automated tests, intentional mutation test.
+  - **06 (Security & Tests):** `FlutterSecureTokenStore`, `allowBackup="false"`, `network_security_config.xml`, 45/45 automated tests, intentional mutation test, OS `am force-stop` recovery (`evidence/process_death_log.txt`).
   - **07 (Concurrency & Load):** Dockerized `mock-api` + `grafana/k6:0.55.0` baselines, contention, reconnect burst, and 10k VU config.
-- **Partial:** **04/07** live device/emulator release-profile FPS/jank trace (`adb`/emulator absent on build host; debug APK built and widget/integration tests passed).
-- **Omitted:** 3–5 min video recording file (scripted in `DEMO_CHECKLIST.md`).
+- **Partial:** **07** 10,000-VU / 2,000 req/s k6 profiles are configured and runnable (`load/read-workload.js`) but not executed on a single-host lab fixture.
+- **Omitted:** None for core mobile deliverables (`artifacts/app-debug.apk` and `evidence/demo.mp4` included).
 
 ---
 
@@ -86,7 +86,8 @@ Authentication tokens (`SessionTokens`) prove session identity to the API; biome
 | Static analysis | `cd app && flutter analyze` | 0 issues | `qa-verifier` run |
 | DSA 15k-op model + fixtures | `cd app && flutter test test/dsa/` | 12/12 passed | `evidence/dsa_benchmark.json` |
 | Mutation test (new key on retry) | `flutter test test/unit/api_client_and_scheduler_test.dart` | Failed as expected (`Expected: <1>, Actual: <2>`), restored | `evidence/mutation_test_failure.txt` |
-| Android debug APK build | `make mobile-build` | Built cleanly | `app/build/app/outputs/flutter-apk/app-debug.apk` |
+| Android debug APK build | `make mobile-build` | Built cleanly (`177 MB`) | `artifacts/app-debug.apk` |
+| OS process-death (`am force-stop`) | `adb shell am force-stop com.andx.andx_transfer` | `drop-after-commit` reconciled, `deltaCount=1`, `deltaDebited=1250000` | `evidence/process_death_log.txt` |
 
 ---
 
@@ -100,7 +101,7 @@ Authentication tokens (`SessionTokens`) prove session identity to the API; biome
 | Write contention (20 competing) | **MEASURED** | 10x `201`, 10x `422`, `afterBalance=0` | `evidence/load/summary.json` |
 | Reconnect burst (100 clients) | **MEASURED** | Fixed peak `213 req/s` (p99 `184.75ms`) vs Backoff+jitter `40 req/s` (p99 `46.17ms`) | `evidence/load/summary.json` |
 | Closed 10,000-VU ramp / 2,000/s | **NOT RUN** | Runnable k6 profiles (`full`, `arrival-capacity`) configured | `load/read-workload.js` |
-| Device release/profile FPS trace | **NOT RUN** | `adb`/emulator absent on host | `—` |
+| Emulator `profile` trace (`emulator-5554`, Android 17 arm64) | **MEASURED** | Cold `1461ms`, warm `60ms`, resume `96ms`; 650 frames, `0%` jank (>16.67ms), `p95=1.24ms`, `p99=2.94ms`; PSS `128.6->150.4 MB` | `evidence/device_profile.json` |
 
 **Scaling Note (182 words):**
 Under the closed model (`10,000` VUs with `4–6s` think time and ~`2ms` response time), aggregate read demand is `N / (R + T) ≈ 10,000 / 5.0 ≈ 2,000 req/s` (80% history, 20% account). The single-process Python/SQLite `mock-api` cannot sustain 10,000 concurrent sockets or multi-writer throughput; production requires stateless horizontally scaled API pods behind TLS, bounded worker/DB connection pools, short-TTL read caches (`balance`/`history` invalidated on transfer commit), composite DB indexes `(account_id, sequence DESC, id ASC)`, bounded request queues with `429 Retry-After` admission control, and structured latency/error/queue-depth metrics. Mobile clients must avoid retry amplification via bounded exponential backoff + jitter (`RetryScheduler`), while recognizing that 10,000 users drive backend capacity whereas single-device frame rate, battery, and memory depend on bounded local lists (`<=500` in-memory) and off-thread `Isolate` work. To scale load generation across multiple k6 runners without skewed percentiles or duplicate identities, partition `load-user-00000..09999` into disjoint ranges per generator and aggregate raw latency histograms rather than averaging per-runner percentiles.
@@ -108,4 +109,4 @@ Under the closed model (`10,000` VUs with `4–6s` think time and ~`2ms` respons
 ---
 
 ## 8. Remaining Limitation & Next Fix
-**Limitation:** `adb` and an Android emulator are unavailable on this build host, so live device profile-mode frame-time (p95/jank) traces and the screen recording were not captured. **Next fix:** Run `flutter run --profile` on an Android emulator/device, record DevTools frame/memory traces across 1,000-row pagination and 20 refresh cycles, and capture the 3–5 minute walkthrough per `DEMO_CHECKLIST.md`.
+**Limitation:** Load tests ran against a single-host Python/SQLite `mock-api` (up to 100 VUs / 100 req/s) and device traces ran on an arm64 Android 17 emulator rather than physical low-end hardware; certificate pinning is not configured. **Next fix:** Add TLS certificate pinning for production endpoints and run physical-device thermal/battery profiling alongside multi-runner k6 tests against a horizontally scaled API.

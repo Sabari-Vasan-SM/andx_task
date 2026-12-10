@@ -1,0 +1,26 @@
+1. BEFORE stats: transferCount=3, balanceUnits=999997000000, totalDebitedUnits=3000000
+2. Enabled fault mode: {"userId": "alice", "mode": "drop-after-commit"}
+3. Tapped Confirm & Send at (540, 1541) for 1.25 TEST under drop-after-commit...
+4. Executed `adb shell am force-stop com.andx.andx_transfer`; pidof=NONE (process killed)
+5. AFTER KILL stats: transferCount=4, balanceUnits=999995750000, totalDebitedUnits=4250000
+6. Relaunched app:
+Starting: Intent { cmp=com.andx.andx_transfer/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.andx.andx_transfer/.MainActivity
+TotalTime: 1584
+WaitTime: 1715
+Complete
+7. AFTER RELAUNCH stats: transferCount=4, balanceUnits=999995750000, totalDebitedUnits=4250000
+8. ASSERTION: delta_transferCount=1 (expected 1), delta_debited_units=1250000 (expected 1250000)
+
+--- Relevant logcat excerpt ---
+--------- beginning of system
+12-10 19:10:09.757   650  1853 I ActivityManager: Force stopping com.andx.andx_transfer appid=10230 user=0: from pid 6749
+12-10 19:10:09.759   650  1853 I ActivityManager: Killing 6593:com.andx.andx_transfer/u0a230 (adj 0): stop com.andx.andx_transfer due to from pid 6749
+12-10 19:10:09.970   650   671 W ActivityManager: setHasOverlayUi called on unknown pid: 6593
+12-10 19:10:10.170   650   678 I ActivityManager: Start proc 6762:com.andx.andx_transfer/u0a230 for next-top-activity {com.andx.andx_transfer/com.andx.andx_transfer.MainActivity}
+12-10 19:10:10.464   650  1841 W ActivityManager: pid 650 system sent binder code 7 with flags 1 and got error -32
+--------- beginning of main
+12-10 19:10:11.187  6762  6788 I flutter : The Dart VM service is listening on http://127.0.0.1:44745/RWdeYR3bgJk=/
+12-10 19:10:11.193  6762  6782 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
