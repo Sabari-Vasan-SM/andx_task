@@ -1,6 +1,8 @@
 *.apk
 *.mp4
-artifacts/
+artifacts/*
+!artifacts/app-release.apk
+!evidence/demo.mp4
 .env
 app/build/
 app/.dart_tool/

@@ -10,7 +10,7 @@ A Flutter (Android target) mobile transfer client with a durable intent state ma
   - `mock-api`: `python:3.12.8-slim` (loopback `127.0.0.1:8080:8080`, `no-new-privileges:true`, `cap_drop: [ALL]`)
   - `load`: `grafana/k6:0.55.0` (Compose `tools` profile)
 - **Flutter SDK**: `3.44.6` (stable), **Dart SDK**: `3.12.2`
-- **Android SDK / Gradle**: required for `make mobile-build` (`artifacts/app-debug.apk` / `app/build/app/outputs/flutter-apk/app-debug.apk`).
+- **Android SDK / Gradle**: required for `make mobile-build` (`artifacts/app-release.apk` / `app/build/app/outputs/flutter-apk/app-release.apk`).
   - Emulator profiling (`emulator-5554`, `sdk_gphone16k_arm64`, Android 17 / API 37) verified in `profile` mode (`evidence/device_profile.json`, `evidence/process_death_log.txt`, `evidence/demo.mp4`).
 
 ## Ports & Environment
@@ -42,7 +42,7 @@ Copy `.env.example` to `.env` if overriding defaults (dummy/local-only values):
 - `mock-api/` — Dockerized Python lab server (`server.py`, `CONTRACT.txt`, `Dockerfile`).
 - `load/` — k6 scripts (`read-workload.js`, `write-contention.js`, `reconnect-burst.js`, `summarize_load.py`).
 - `evidence/` — Measured outputs (`dsa_benchmark.json`, `flutter_test_results.jsonl`, `mobile_test_summary.json`, `mutation_test_failure.txt`, `device_profile.json`, `process_death_log.txt`, `demo.mp4`, `load/`).
-- `artifacts/` — Clean Android debug APK (`app-debug.apk`).
+- `artifacts/` — Clean Android release APK (`app-release.apk`).
 - `REPORT.md`, `AI_USAGE.md`, `submission.json`, `DEMO_CHECKLIST.md`, `SUBMISSION_CHECKLIST.md`.
 
 ## Incomplete / Environment-Limited Items

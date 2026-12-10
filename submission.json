@@ -36,7 +36,7 @@
     "evidence/load/write_competing_keys_summary.json",
     "evidence/load/reconnect_fixed_summary.json",
     "evidence/load/reconnect_backoff_summary.json",
-    "artifacts/app-debug.apk"
+    "artifacts/app-release.apk"
   ],
   "loadMeasuredMaxVUs": 100,
   "loadMeasuredRPS": 100.01,
