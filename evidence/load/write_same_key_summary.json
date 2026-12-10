@@ -1,0 +1,154 @@
+{
+    "root_group": {
+        "groups": {},
+        "checks": {
+                "valid contention response status": {
+                    "fails": 0,
+                    "name": "valid contention response status",
+                    "path": "::valid contention response status",
+                    "id": "72d68a5c69898c19487cb17441301a7e",
+                    "passes": 20
+                }
+            },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "metrics": {
+        "http_200_replayed": {
+            "count": 19,
+            "rate": 165.29309122813663
+        },
+        "http_req_waiting": {
+            "max": 20.3725,
+            "p(90)": 11.1495081,
+            "p(95)": 13.744816899999996,
+            "avg": 7.652559041666668,
+            "min": 0.156083,
+            "med": 7.562438
+        },
+        "http_reqs": {
+            "count": 24,
+            "rate": 208.79127313027786
+        },
+        "http_req_receiving": {
+            "min": 0.006792,
+            "med": 0.014333499999999999,
+            "max": 45.209833,
+            "p(90)": 0.33529100000000017,
+            "p(95)": 38.430285599999955,
+            "avg": 3.7998975833333346
+        },
+        "http_409_conflict": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 11.50039075,
+            "min": 0.387167,
+            "med": 8.757312500000001,
+            "max": 45.749167,
+            "p(90)": 18.603983900000003,
+            "p(95)": 41.57311884999998
+        },
+        "data_sent": {
+            "count": 7607,
+            "rate": 66178.13394591765
+        },
+        "http_req_connecting": {
+            "med": 0.2138335,
+            "max": 0.439667,
+            "p(90)": 0.4234579,
+            "p(95)": 0.43180355,
+            "avg": 0.21566300000000002,
+            "min": 0
+        },
+        "contention_correctness": {
+            "passes": 20,
+            "fails": 0,
+            "thresholds": {
+                "rate==1": false
+            },
+            "value": 1
+        },
+        "iteration_duration": {
+            "avg": 9.5937208,
+            "min": 4.777834,
+            "med": 8.9196875,
+            "max": 21.07,
+            "p(90)": 11.937728900000002,
+            "p(95)": 14.881502399999995
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0
+        },
+        "http_req_blocked": {
+            "med": 0.2611875,
+            "max": 0.510333,
+            "p(90)": 0.4555456,
+            "p(95)": 0.46547315,
+            "avg": 0.25462666666666667,
+            "min": 0.001417
+        },
+        "http_req_failed": {
+            "fails": 24,
+            "passes": 0,
+            "value": 0
+        },
+        "http_req_sending": {
+            "med": 0.0423545,
+            "max": 0.101584,
+            "p(90)": 0.09335360000000001,
+            "p(95)": 0.09769185,
+            "avg": 0.047934124999999994,
+            "min": 0.005
+        },
+        "checks": {
+            "passes": 20,
+            "fails": 0,
+            "value": 1
+        },
+        "iterations": {
+            "count": 20,
+            "rate": 173.99272760856488
+        },
+        "http_req_duration": {
+            "med": 8.757312500000001,
+            "max": 45.749167,
+            "p(90)": 18.603983900000003,
+            "p(95)": 41.57311884999998,
+            "avg": 11.50039075,
+            "min": 0.387167
+        },
+        "data_received": {
+            "count": 10493,
+            "rate": 91285.28453983356
+        },
+        "http_201_created": {
+            "count": 1,
+            "rate": 8.699636380428243
+        },
+        "http_other_unexpected": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        }
+    },
+    "setup_data": {
+        "beforeBalance": "999998000000",
+        "beforeCount": 2,
+        "beforeDebited": "2000000",
+        "runId": "1796908678738",
+        "token": "access-104059aa584ed898d83944549eaf21efe790393a"
+    }
+}

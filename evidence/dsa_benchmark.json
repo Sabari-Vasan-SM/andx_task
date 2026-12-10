@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-12-10T13:22:33.054320Z",
+  "hardware": {
+    "os": "macos",
+    "osVersion": "Version 27.2.1 (Build 26B131)",
+    "arch": "arm64",
+    "processors": 10,
+    "dartVersion": "3.12.2 (stable) (Tue Jun 9 01:11:39 2026 -0700) on \"macos_arm64\""
+  },
+  "seed": 20261210,
+  "benchmarks": {
+    "live_10k": {
+      "liveEntries": 10000,
+      "seed": 20261210,
+      "insertOps": 10000,
+      "insertMs": 10.611,
+      "peekUs": 21,
+      "popDueAllOps": 10000,
+      "popDueAllMs": 7.841,
+      "currentRssBytes": 148209664,
+      "maxRssBytes": 148799488
+    },
+    "live_100k": {
+      "liveEntries": 100000,
+      "seed": 20261211,
+      "insertOps": 100000,
+      "insertMs": 49.845,
+      "peekUs": 4,
+      "popDueAllOps": 100000,
+      "popDueAllMs": 114.244,
+      "currentRssBytes": 175816704,
+      "maxRssBytes": 175816704
+    },
+    "reschedules_and_cancels_100k": {
+      "initialLiveEntries": 100000,
+      "rescheduleOps": 100000,
+      "rescheduleMs": 106.071,
+      "cancelOps": 100000,
+      "cancelledCount": 100000,
+      "cancelMs": 55.246,
+      "maxRssBytes": 179716096
+    },
+    "churn_10_ids": {
+      "distinctIds": 10,
+      "upsertOps": 100000,
+      "elapsedMs": 44.822,
+      "finalQueueSize": 10,
+      "rssBeforeBytes": 174096384,
+      "rssAfterBytes": 174637056,
+      "rssDeltaBytes": 540672,
+      "maxRssBytes": 179716096
+    }
+  },
+  "peakMemoryBytes": 179716096
+}

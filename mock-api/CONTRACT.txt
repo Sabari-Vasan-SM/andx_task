@@ -1,0 +1,53 @@
+ANDX MOBILE LAB API | VERSION 3.0
+
+Start: docker compose up -d --build mock-api
+Host URL: http://127.0.0.1:8080. Android emulator: http://10.0.2.2:8080 (host forwarding may vary); iOS simulator: http://127.0.0.1:8080. Physical device: use a local USB/ADB tunnel or explicitly isolated development LAN binding. Never expose this fixture to the public internet. The default Compose port binds only to host loopback.
+Health: GET /health -> {ready:true,lab:true}.
+Stop: docker compose down (preserves data). Reset only this lab: docker compose down -v, then start. Host alternative: DB_PATH=/tmp/andx-lab.sqlite PORT=8080 python3 mock-api/server.py.
+
+DATA
+Users alice and bob, plus load-user-00000 through load-user-09999. Each starts with balanceUnits "1000000000000" (1,000,000 TEST), chainId 31337, asset TEST, decimals 6. Each has 10,000 synthetic historical activities generated lazily; these are a read-only performance fixture, not debits from the current starting balance. Actual transfers start at sequence 10001 and decrement balance. Amounts are integer decimal strings. The 10,000 histories per load identity are generated on demand, not 100 million stored DB rows. Disclose this when interpreting throughput.
+
+SESSION
+POST /v1/session {"userId":"alice"} -> 200 {userId,accessToken,refreshToken,tokenType:"Bearer"}.
+Send Authorization: Bearer <accessToken> on all /v1 data endpoints.
+POST /v1/session/refresh {"refreshToken":"..."} -> same response shape, old refresh token invalidated. Invalid access -> 401 ACCESS_INVALID; invalid refresh -> 401 REFRESH_INVALID.
+Lab sessions live in server memory, so restarting the mock requires signing in again. Transfers/balances persist in SQLite. This does not weaken the requirement that the mobile app survive its OWN restart with secure tokens and durable intents. The selector login and public load credentials are fixtures, not production authentication.
+For load tests only: user load-user-00042 uses bearer token lab-load-user-00042 (all 10,000 follow this pattern), without session setup traffic. Do not use those tokens for alice/bob app demonstrations.
+
+READS
+GET /v1/account -> 200 {userId,balanceUnits,asset,decimals,chainId}.
+GET /v1/history?limit=50&cursor=<URL-encoded opaque value> -> 200 {userId,items,nextCursor,snapshot}. limit 1..100. Omit cursor initially. Treat cursor as opaque; invalid/cross-user cursors -> 400. Snapshot fixes the highest sequence; updated versions of existing rows may appear. New transfers require refresh to appear. Items are descending sequence; stable id resolves ties. The current fixture generates unique sequences.
+Item: {id,sequence,version,status,amountUnits,recipient,chainId,asset,idempotencyKey}. Seed items have null key; status succeeded. Live transfers normally have status succeeded. Older pages can overlap in the overlap mode. Retain higher versions on merge; changing a version does not change sequence or balance.
+GET /v1/transfers/by-key?key=<URL-encoded key> -> 200 item or 404 {code:"NOT_FOUND"}, scoped to authenticated user. This is suitable for reconciliation, not an authorization-free global lookup.
+
+WRITE
+POST /v1/transfers with Idempotency-Key header: ASCII [A-Za-z0-9:_-]{1,80}.
+Body EXACTLY {"recipient":"0x1111111111111111111111111111111111111111","chainId":31337,"amountUnits":"1000000"}.
+Positive canonical integer amount string (up to 78 digits), nonzero 20-byte hex recipient, correct chain only. Address comparison is case-insensitive; canonical payload normalizes recipient to lowercase. No extra body fields.
+201 item for new success; 200 same item for same user/key/canonical payload replay; 409 IDEMPOTENCY_CONFLICT for same key/different payload; 422 INSUFFICIENT_FUNDS; 400 INVALID_INPUT. A committed transfer/balance change is atomic and idempotent across concurrent requests. A rejected request does not consume a key; the app still treats an authoritative 422 as terminal and requires deliberate confirmation to create another intent.
+This mock executes immediately; success means its local ledger committed, not chain settlement. It deliberately has no chain transaction hash. Rate limiting may return 429 with Retry-After seconds. Database contention may return 503 DB_BUSY. Transport failure or 5xx is ambiguous to the client.
+
+SCENARIO CONTROLS (local test tooling; not mobile product UI)
+POST /__lab__/fault {"userId":"alice","mode":"drop-after-commit"}.
+Modes, one active per user:
+- none: normal behavior.
+- drop-after-commit: first successful creation for each new key commits, then closes the socket without a response. Retry same key returns 200 normally.
+- rate-once: first POST per key -> 429 Retry-After: 1, before mutation. Replay then proceeds.
+- delay: all authenticated calls delayed by delayMs (default 2000, maximum 10000). Set a client timeout below this to test races. Control calls themselves are not delayed.
+- overlap: pages after the first include one item from the previous boundary. Default page size 50 makes progress.
+- stale-version: live history items return one lower version (minimum 1) and pending status; does not alter stored rows. First use the version control below to create a higher version for the regression test.
+Changing mode clears that user's one-shot fault markers. Keep a fixed mode during a scenario. Switching modes during a request does not change its captured fault.
+POST /__lab__/expire {"userId":"alice","refreshToo":false} invalidates all current access tokens; true also invalidates refresh tokens. Trigger simultaneous app requests to test shared refresh. No automatic expiry timer.
+POST /__lab__/version {"userId":"alice","idempotencyKey":"k1","status":"succeeded"} increments version of that stored transfer. status can be pending or succeeded; this is a UI reconciliation fixture and does not alter the debit.
+GET /__lab__/stats?userId=alice -> {userId,balanceUnits,transferCount,totalDebitedUnits,transfers}. This excludes the synthetic history. Capture before/after for assertions; it is an admin test oracle, never a mobile-app data source. For 20 duplicate amount="1000000" requests on a fresh key, transferCount increases by 1 and totalDebitedUnits by "1000000".
+
+FAULT WALKTHROUGH
+1. Fresh/reset DB, sign in as alice, record stats.
+2. Enable drop-after-commit; confirm 1 TEST in the app; terminate the app before it can reconcile.
+3. Relaunch; the same durable key must resolve to the one stored transfer. Compare stats and UI.
+4. Use a new key and rate-once; prove Retry-After is respected using fake time or timestamps.
+5. Enable delay; switch from alice to bob while a request is in flight. No alice data/action may attach to bob.
+6. Expire access; make concurrent requests and inspect your network test evidence for one refresh. Repeat with refreshToo true and verify safe sign-out/suspended jobs.
+
+Fixture limits: SQLite/threaded HTTP server; no TLS termination, production auth, durable sessions or chain execution; lazy generated history. Do not optimize this fixture to claim mobile scalability. Report its bottlenecks honestly. Private evaluation can vary timings and valid data within this contract.

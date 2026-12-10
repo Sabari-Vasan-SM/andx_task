@@ -1,0 +1,146 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "client reconnected and committed transfer": {
+                    "name": "client reconnected and committed transfer",
+                    "path": "::client reconnected and committed transfer",
+                    "id": "0d71765dfa5e0cee5c35a149a08ddb15",
+                    "passes": 100,
+                    "fails": 0
+                }
+            }
+    },
+    "metrics": {
+        "http_req_duration{expected_response:true}": {
+            "avg": 29.47566502333333,
+            "min": 0.315542,
+            "med": 41.643042,
+            "max": 46.69175,
+            "p(90)": 45.0832798,
+            "p(95)": 45.82638925
+        },
+        "http_req_receiving": {
+            "min": 0.011875,
+            "med": 0.803583,
+            "max": 46.000583,
+            "p(90)": 43.8571631,
+            "p(95)": 45.07760625,
+            "avg": 20.969707330000006
+        },
+        "http_req_failed": {
+            "passes": 100,
+            "fails": 300,
+            "value": 0.25
+        },
+        "vus_max": {
+            "value": 100,
+            "min": 100,
+            "max": 100
+        },
+        "reconnect_429_responses": {
+            "count": 100,
+            "rate": 6.89170091394692
+        },
+        "iterations": {
+            "count": 100,
+            "rate": 6.89170091394692
+        },
+        "http_req_tls_handshaking": {
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0
+        },
+        "http_req_connecting": {
+            "avg": 0.098039905,
+            "min": 0,
+            "med": 0,
+            "max": 4.033125,
+            "p(90)": 0.3437378,
+            "p(95)": 0.39941874999999943
+        },
+        "http_req_sending": {
+            "avg": 0.05190248250000006,
+            "min": 0.005083,
+            "med": 0.040521,
+            "max": 0.326708,
+            "p(90)": 0.09377890000000001,
+            "p(95)": 0.11728989999999995
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 100,
+            "value": 1
+        },
+        "reconnect_success": {
+            "passes": 100,
+            "fails": 0,
+            "thresholds": {
+                "rate==1": false
+            },
+            "value": 1
+        },
+        "vus": {
+            "min": 0,
+            "max": 100,
+            "value": 0
+        },
+        "http_req_waiting": {
+            "p(95)": 4.094906249999999,
+            "avg": 1.3845182299999998,
+            "min": 0.090042,
+            "med": 0.76325,
+            "max": 9.06675,
+            "p(90)": 3.0361923
+        },
+        "iteration_duration": {
+            "avg": 3526.26989604,
+            "min": 1041.562126,
+            "med": 3552.3112105,
+            "max": 5966.558919,
+            "p(90)": 5520.785786,
+            "p(95)": 5780.45088485
+        },
+        "http_reqs": {
+            "count": 400,
+            "rate": 27.56680365578768
+        },
+        "data_sent": {
+            "count": 103680,
+            "rate": 7145.315507580167
+        },
+        "http_req_duration": {
+            "med": 7.790063,
+            "max": 46.69175,
+            "p(90)": 44.6193797,
+            "p(95)": 45.7280795,
+            "avg": 22.406128042500008,
+            "min": 0.198584
+        },
+        "data_received": {
+            "rate": 7496.79225419146,
+            "count": 108780
+        },
+        "http_req_blocked": {
+            "max": 4.161334,
+            "p(90)": 0.4649953,
+            "p(95)": 0.5711476,
+            "avg": 0.13396013249999997,
+            "min": 0.001375,
+            "med": 0.0084585
+        },
+        "reconnect_total_attempts": {
+            "count": 200,
+            "rate": 13.78340182789384
+        }
+    },
+    "setup_data": {
+        "runId": "1796908696422"
+    }
+}

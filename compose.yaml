@@ -1,0 +1,45 @@
+name: andx-mobile-assessment
+
+services:
+  mock-api:
+    build: ./mock-api
+    ports:
+      - "127.0.0.1:${MOCK_API_PORT:-8080}:8080"
+    environment:
+      PORT: "8080"
+      DB_PATH: /data/lab.sqlite
+    volumes:
+      - lab-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 3s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  load:
+    image: grafana/k6:0.55.0
+    profiles:
+      - tools
+    depends_on:
+      mock-api:
+        condition: service_healthy
+    volumes:
+      - ./load:/scripts:ro
+      - ./evidence/load:/evidence
+    environment:
+      TARGET: ${TARGET:-http://mock-api:8080}
+      ROLE: ${ROLE:-mobile}
+      PROFILE: ${PROFILE:-baseline}
+    entrypoint: ["k6"]
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  lab-data:

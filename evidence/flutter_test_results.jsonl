@@ -1,0 +1,192 @@
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 99.0.0 (111.0.0 available)
+  analyzer 12.1.0 (14.7.0 available)
+  bloc 9.2.2 (9.2.3 available)
+  bloc_concurrency 0.3.1 (0.3.2 available)
+  bloc_test 10.0.1 (10.0.2 available)
+  clock 1.1.2 (1.1.3 available)
+  code_assets 1.2.1 (2.2.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  flutter_bloc 9.1.2 (9.1.3 available)
+  frontend_server_client 4.1.0 (4.2.0 available)
+  hooks 2.0.2 (2.2.0 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.0 (1.19.0 available)
+  native_toolchain_c 0.19.2 (0.19.6 available)
+  objective_c 9.5.0 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  petitparser 7.0.2 (7.3.0 available)
+  record_use 0.6.0 (1.1.1 available)
+  sqlite3 3.5.2 (3.9.3 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  test 1.31.0 (1.34.0 available)
+  test_api 0.7.11 (0.7.16 available)
+  test_core 0.6.17 (0.6.22 available)
+  vector_math 2.2.0 (2.4.4 available)
+  web 1.1.1 (1.1.2 available)
+  xml 7.0.1 (7.2.0 available)
+Got dependencies!
+27 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+{"protocolVersion":"0.1.1","runnerVersion":"1.31.0","pid":37171,"type":"start","time":0}
+{"suite":{"id":0,"platform":"vm","path":"/Users/sabarivasan/andX-task/andx_task/app/test/unit/transfer_validator_test.dart"},"type":"suite","time":0}
+{"test":{"id":1,"name":"loading /Users/sabarivasan/andX-task/andx_task/app/test/unit/transfer_validator_test.dart","suiteID":0,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":0}
+{"suite":{"id":2,"platform":"vm","path":"/Users/sabarivasan/andX-task/andx_task/app/test/unit/local_database_and_tokens_test.dart"},"type":"suite","time":2}
+{"test":{"id":3,"name":"loading /Users/sabarivasan/andX-task/andx_task/app/test/unit/local_database_and_tokens_test.dart","suiteID":2,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":2}
+{"suite":{"id":4,"platform":"vm","path":"/Users/sabarivasan/andX-task/andx_task/app/test/unit/api_client_and_scheduler_test.dart"},"type":"suite","time":2}
+{"test":{"id":5,"name":"loading /Users/sabarivasan/andX-task/andx_task/app/test/unit/api_client_and_scheduler_test.dart","suiteID":4,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":2}
+{"suite":{"id":6,"platform":"vm","path":"/Users/sabarivasan/andX-task/andx_task/app/test/dsa/dsa_benchmark_test.dart"},"type":"suite","time":2}
+{"test":{"id":7,"name":"loading /Users/sabarivasan/andX-task/andx_task/app/test/dsa/dsa_benchmark_test.dart","suiteID":6,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":2}
+{"suite":{"id":8,"platform":"vm","path":"/Users/sabarivasan/andX-task/andx_task/app/test/dsa/dsa_adapter_test.dart"},"type":"suite","time":2}
+{"test":{"id":9,"name":"loading /Users/sabarivasan/andX-task/andx_task/app/test/dsa/dsa_adapter_test.dart","suiteID":8,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":2}
+{"count":9,"time":3,"type":"allSuites"}
+
+[{"event":"test.startedProcess","params":{"vmServiceUri":null}}]
+
+[{"event":"test.startedProcess","params":{"vmServiceUri":null}}]
+
+[{"event":"test.startedProcess","params":{"vmServiceUri":null}}]
+
+[{"event":"test.startedProcess","params":{"vmServiceUri":null}}]
+
+[{"event":"test.startedProcess","params":{"vmServiceUri":null}}]
+{"testID":7,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":854}
+{"group":{"id":10,"suiteID":6,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":null,"column":null,"url":null},"type":"group","time":855}
+{"test":{"id":11,"name":"DSA benchmarks (10k, 100k, 100k reschedules/cancels, 10-id churn)","suiteID":6,"groupIDs":[10],"metadata":{"skip":false,"skipReason":null},"line":60,"column":3,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/dsa/dsa_benchmark_test.dart"},"type":"testStart","time":855}
+{"testID":1,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":915}
+{"group":{"id":12,"suiteID":0,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":8,"line":null,"column":null,"url":null},"type":"group","time":915}
+{"group":{"id":13,"suiteID":0,"parentID":12,"name":"TransferValidator.validateAmount","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":6,"column":3,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/transfer_validator_test.dart"},"type":"group","time":915}
+{"test":{"id":14,"name":"TransferValidator.validateAmount parses valid integer and up to 6 decimal places into BigInt units","suiteID":0,"groupIDs":[12,13],"metadata":{"skip":false,"skipReason":null},"line":7,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/transfer_validator_test.dart"},"type":"testStart","time":915}
+{"testID":9,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":916}
+{"group":{"id":15,"suiteID":8,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":null,"column":null,"url":null},"type":"group","time":916}
+{"group":{"id":16,"suiteID":8,"parentID":15,"name":"DsaCommandProcessor & bin/dsa_adapter.dart","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":8,"column":3,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/dsa/dsa_adapter_test.dart"},"type":"group","time":916}
+{"test":{"id":17,"name":"DsaCommandProcessor & bin/dsa_adapter.dart replays fixtures/scheduler.json via DsaCommandProcessor","suiteID":8,"groupIDs":[15,16],"metadata":{"skip":false,"skipReason":null},"line":9,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/dsa/dsa_adapter_test.dart"},"type":"testStart","time":916}
+{"testID":14,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":927}
+{"test":{"id":18,"name":"TransferValidator.validateAmount preserves exact precision above 2^53 without floating point","suiteID":0,"groupIDs":[12,13],"metadata":{"skip":false,"skipReason":null},"line":23,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/transfer_validator_test.dart"},"type":"testStart","time":927}
+{"testID":17,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":932}
+{"testID":18,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":932}
+{"test":{"id":19,"name":"DsaCommandProcessor & bin/dsa_adapter.dart rejects malformed JSON and invalid field types cleanly","suiteID":8,"groupIDs":[15,16],"metadata":{"skip":false,"skipReason":null},"line":31,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/dsa/dsa_adapter_test.dart"},"type":"testStart","time":932}
+{"test":{"id":20,"name":"TransferValidator.validateAmount rejects zero, negative, exponent notation, extra decimals, malformed","suiteID":0,"groupIDs":[12,13],"metadata":{"skip":false,"skipReason":null},"line":38,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/transfer_validator_test.dart"},"type":"testStart","time":932}
+{"testID":20,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":934}
+{"testID":5,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":936}
+{"group":{"id":21,"suiteID":4,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":8,"line":null,"column":null,"url":null},"type":"group","time":936}
+{"test":{"id":22,"name":"Single-flight 401 refresh: concurrent requests trigger exactly 1 refresh","suiteID":4,"groupIDs":[21],"metadata":{"skip":false,"skipReason":null},"line":204,"column":3,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/api_client_and_scheduler_test.dart"},"type":"testStart","time":937}
+{"test":{"id":23,"name":"TransferValidator.validateAmount rejects amounts exceeding 78 integer digits","suiteID":0,"groupIDs":[12,13],"metadata":{"skip":false,"skipReason":null},"line":61,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/transfer_validator_test.dart"},"type":"testStart","time":937}
+{"testID":19,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":937}
+{"test":{"id":24,"name":"DsaCommandProcessor & bin/dsa_adapter.dart bin/dsa_adapter.dart subprocess handles JSON-lines stdin/stdout","suiteID":8,"groupIDs":[15,16],"metadata":{"skip":false,"skipReason":null},"line":71,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/dsa/dsa_adapter_test.dart"},"type":"testStart","time":937}
+{"testID":23,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":938}
+{"group":{"id":25,"suiteID":0,"parentID":12,"name":"TransferValidator.validateEvmAddress","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":68,"column":3,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/transfer_validator_test.dart"},"type":"group","time":938}
+{"test":{"id":26,"name":"TransferValidator.validateEvmAddress accepts valid 20-byte hex address and normalizes to lowercase","suiteID":0,"groupIDs":[12,25],"metadata":{"skip":false,"skipReason":null},"line":69,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/transfer_validator_test.dart"},"type":"testStart","time":939}
+{"testID":26,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":940}
+{"test":{"id":27,"name":"TransferValidator.validateEvmAddress rejects zero address and malformed addresses","suiteID":0,"groupIDs":[12,25],"metadata":{"skip":false,"skipReason":null},"line":76,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/transfer_validator_test.dart"},"type":"testStart","time":940}
+{"testID":27,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":941}
+{"group":{"id":28,"suiteID":0,"parentID":12,"name":"TransferValidator.validateChainId","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":90,"column":3,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/transfer_validator_test.dart"},"type":"group","time":941}
+{"test":{"id":29,"name":"TransferValidator.validateChainId accepts 31337 and rejects all other chain IDs","suiteID":0,"groupIDs":[12,28],"metadata":{"skip":false,"skipReason":null},"line":91,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/transfer_validator_test.dart"},"type":"testStart","time":942}
+{"testID":29,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":943}
+{"group":{"id":30,"suiteID":0,"parentID":12,"name":"AppConfig.validateEndpointSecurity","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":99,"column":3,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/transfer_validator_test.dart"},"type":"group","time":943}
+{"test":{"id":31,"name":"AppConfig.validateEndpointSecurity allows HTTPS in production and local HTTP only in debug/lab","suiteID":0,"groupIDs":[12,30],"metadata":{"skip":false,"skipReason":null},"line":100,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/transfer_validator_test.dart"},"type":"testStart","time":943}
+{"testID":31,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":945}
+{"suite":{"id":32,"platform":"vm","path":"/Users/sabarivasan/andX-task/andx_task/app/test/dsa/indexed_priority_queue_test.dart"},"type":"suite","time":953}
+{"test":{"id":33,"name":"loading /Users/sabarivasan/andX-task/andx_task/app/test/dsa/indexed_priority_queue_test.dart","suiteID":32,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":953}
+{"testID":22,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":960}
+{"test":{"id":34,"name":"Refresh failure clears tokens and invokes onSessionExpired without fake failure","suiteID":4,"groupIDs":[21],"metadata":{"skip":false,"skipReason":null},"line":228,"column":3,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/api_client_and_scheduler_test.dart"},"type":"testStart","time":960}
+{"testID":34,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":963}
+{"group":{"id":35,"suiteID":4,"parentID":21,"name":"RetryScheduler & TransferRepository durable state machine","metadata":{"skip":false,"skipReason":null},"testCount":6,"line":251,"column":3,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/api_client_and_scheduler_test.dart"},"type":"group","time":964}
+{"test":{"id":36,"name":"RetryScheduler & TransferRepository durable state machine Double tap and same-key replay produce 1 transfer and 1 debit","suiteID":4,"groupIDs":[21,35],"metadata":{"skip":false,"skipReason":null},"line":297,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/api_client_and_scheduler_test.dart"},"type":"testStart","time":964}
+
+[{"event":"test.startedProcess","params":{"vmServiceUri":null}}]
+{"testID":3,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":1024}
+{"group":{"id":37,"suiteID":2,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":5,"line":null,"column":null,"url":null},"type":"group","time":1024}
+{"group":{"id":38,"suiteID":2,"parentID":37,"name":"TokenStore security and redaction","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":16,"column":3,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/local_database_and_tokens_test.dart"},"type":"group","time":1024}
+{"test":{"id":39,"name":"TokenStore security and redaction SessionTokens.toString redacts access and refresh tokens","suiteID":2,"groupIDs":[37,38],"metadata":{"skip":false,"skipReason":null},"line":17,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/local_database_and_tokens_test.dart"},"type":"testStart","time":1024}
+{"testID":39,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1032}
+{"test":{"id":40,"name":"TokenStore security and redaction FlutterSecureTokenStore reads/writes/clears via FlutterSecureStorage","suiteID":2,"groupIDs":[37,38],"metadata":{"skip":false,"skipReason":null},"line":30,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/local_database_and_tokens_test.dart"},"type":"testStart","time":1033}
+{"testID":40,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1043}
+{"group":{"id":41,"suiteID":2,"parentID":37,"name":"LocalDatabase durability, bounds, version monotonicity, and isolation","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":63,"column":3,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/local_database_and_tokens_test.dart"},"type":"group","time":1043}
+{"test":{"id":42,"name":"LocalDatabase durability, bounds, version monotonicity, and isolation version-monotonic merge never regresses on lower version","suiteID":2,"groupIDs":[37,41],"metadata":{"skip":false,"skipReason":null},"line":78,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/local_database_and_tokens_test.dart"},"type":"testStart","time":1043}
+{"testID":42,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1108}
+{"test":{"id":43,"name":"LocalDatabase durability, bounds, version monotonicity, and isolation history retention bounds rows per account without evicting pending intents","suiteID":2,"groupIDs":[37,41],"metadata":{"skip":false,"skipReason":null},"line":109,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/local_database_and_tokens_test.dart"},"type":"testStart","time":1108}
+{"testID":43,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1121}
+{"test":{"id":44,"name":"LocalDatabase durability, bounds, version monotonicity, and isolation strictly isolates accounts for intents, history, and snapshots","suiteID":2,"groupIDs":[37,41],"metadata":{"skip":false,"skipReason":null},"line":150,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/local_database_and_tokens_test.dart"},"type":"testStart","time":1121}
+{"testID":44,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1127}
+{"suite":{"id":45,"platform":"vm","path":"/Users/sabarivasan/andX-task/andx_task/app/test/widget_test.dart"},"type":"suite","time":1134}
+{"test":{"id":46,"name":"loading /Users/sabarivasan/andX-task/andx_task/app/test/widget_test.dart","suiteID":45,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":1134}
+{"testID":36,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1166}
+{"test":{"id":47,"name":"RetryScheduler & TransferRepository durable state machine 409 IDEMPOTENCY_CONFLICT is terminal and never regenerates key","suiteID":4,"groupIDs":[21,35],"metadata":{"skip":false,"skipReason":null},"line":321,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/api_client_and_scheduler_test.dart"},"type":"testStart","time":1166}
+{"testID":24,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1195}
+{"suite":{"id":48,"platform":"vm","path":"/Users/sabarivasan/andX-task/andx_task/app/test/worker/history_worker_test.dart"},"type":"suite","time":1200}
+{"test":{"id":49,"name":"loading /Users/sabarivasan/andX-task/andx_task/app/test/worker/history_worker_test.dart","suiteID":48,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":1200}
+{"testID":47,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1282}
+{"test":{"id":50,"name":"RetryScheduler & TransferRepository durable state machine Lost response after commit + force-stop/relaunch reconciles without duplicate debit","suiteID":4,"groupIDs":[21,35],"metadata":{"skip":false,"skipReason":null},"line":355,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/api_client_and_scheduler_test.dart"},"type":"testStart","time":1283}
+{"testID":33,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":1302}
+{"group":{"id":51,"suiteID":32,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":8,"line":null,"column":null,"url":null},"type":"group","time":1302}
+{"group":{"id":52,"suiteID":32,"parentID":51,"name":"IndexedPriorityQueue edge cases & invariants","metadata":{"skip":false,"skipReason":null},"testCount":8,"line":49,"column":3,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/dsa/indexed_priority_queue_test.dart"},"type":"group","time":1302}
+{"test":{"id":53,"name":"IndexedPriorityQueue edge cases & invariants empty queue operations","suiteID":32,"groupIDs":[51,52],"metadata":{"skip":false,"skipReason":null},"line":50,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/dsa/indexed_priority_queue_test.dart"},"type":"testStart","time":1302}
+{"testID":53,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1311}
+{"test":{"id":54,"name":"IndexedPriorityQueue edge cases & invariants ordering by dueMs, then priority, then ASCII lexical id","suiteID":32,"groupIDs":[51,52],"metadata":{"skip":false,"skipReason":null},"line":62,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/dsa/indexed_priority_queue_test.dart"},"type":"testStart","time":1311}
+{"testID":54,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1312}
+{"test":{"id":55,"name":"IndexedPriorityQueue edge cases & invariants upsert moves entry both earlier (siftUp) and later (siftDown)","suiteID":32,"groupIDs":[51,52],"metadata":{"skip":false,"skipReason":null},"line":90,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/dsa/indexed_priority_queue_test.dart"},"type":"testStart","time":1312}
+{"testID":55,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1313}
+{"test":{"id":56,"name":"IndexedPriorityQueue edge cases & invariants repeated upsert of one id keeps size 1 and updates value","suiteID":32,"groupIDs":[51,52],"metadata":{"skip":false,"skipReason":null},"line":120,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/dsa/indexed_priority_queue_test.dart"},"type":"testStart","time":1313}
+{"testID":56,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1314}
+{"test":{"id":57,"name":"IndexedPriorityQueue edge cases & invariants cancel root, middle, last, and reinsertion","suiteID":32,"groupIDs":[51,52],"metadata":{"skip":false,"skipReason":null},"line":130,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/dsa/indexed_priority_queue_test.dart"},"type":"testStart","time":1314}
+{"testID":57,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1315}
+{"test":{"id":58,"name":"IndexedPriorityQueue edge cases & invariants inclusive dueMs boundary and limit=0 behavior","suiteID":32,"groupIDs":[51,52],"metadata":{"skip":false,"skipReason":null},"line":160,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/dsa/indexed_priority_queue_test.dart"},"type":"testStart","time":1315}
+{"testID":58,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1315}
+{"test":{"id":59,"name":"IndexedPriorityQueue edge cases & invariants input validation rejects invalid inputs without mutating state","suiteID":32,"groupIDs":[51,52],"metadata":{"skip":false,"skipReason":null},"line":180,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/dsa/indexed_priority_queue_test.dart"},"type":"testStart","time":1316}
+{"testID":59,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1318}
+{"test":{"id":60,"name":"IndexedPriorityQueue edge cases & invariants 15,000 seeded random operations match independent reference model","suiteID":32,"groupIDs":[51,52],"metadata":{"skip":false,"skipReason":null},"line":243,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/dsa/indexed_priority_queue_test.dart"},"type":"testStart","time":1318}
+{"testID":60,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1361}
+{"suite":{"id":61,"platform":"vm","path":"/Users/sabarivasan/andX-task/andx_task/app/test/bloc/blocs_test.dart"},"type":"suite","time":1365}
+{"test":{"id":62,"name":"loading /Users/sabarivasan/andX-task/andx_task/app/test/bloc/blocs_test.dart","suiteID":61,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":1365}
+{"testID":11,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1382}
+{"testID":50,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1399}
+{"test":{"id":63,"name":"RetryScheduler & TransferRepository durable state machine Offline -> online transition reconciles queued intent safely","suiteID":4,"groupIDs":[21,35],"metadata":{"skip":false,"skipReason":null},"line":398,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/api_client_and_scheduler_test.dart"},"type":"testStart","time":1399}
+
+[{"event":"test.startedProcess","params":{"vmServiceUri":null}}]
+
+[{"event":"test.startedProcess","params":{"vmServiceUri":null}}]
+{"testID":63,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1509}
+{"test":{"id":64,"name":"RetryScheduler & TransferRepository durable state machine Retry-After and bounded backoff with fake clock and deterministic RNG","suiteID":4,"groupIDs":[21,35],"metadata":{"skip":false,"skipReason":null},"line":421,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/api_client_and_scheduler_test.dart"},"type":"testStart","time":1509}
+{"testID":64,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1567}
+{"test":{"id":65,"name":"RetryScheduler & TransferRepository durable state machine Account switch with in-flight send isolates alice and bob","suiteID":4,"groupIDs":[21,35],"metadata":{"skip":false,"skipReason":null},"line":449,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/unit/api_client_and_scheduler_test.dart"},"type":"testStart","time":1567}
+{"testID":65,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1648}
+
+[{"event":"test.startedProcess","params":{"vmServiceUri":null}}]
+{"testID":49,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":1709}
+{"group":{"id":66,"suiteID":48,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":null,"column":null,"url":null},"type":"group","time":1709}
+{"group":{"id":67,"suiteID":48,"parentID":66,"name":"HistoryWorkerManager Isolate lifecycle","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":8,"column":3,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/worker/history_worker_test.dart"},"type":"group","time":1709}
+{"test":{"id":68,"name":"HistoryWorkerManager Isolate lifecycle normalizes and deduplicates 10,000-row fixture in owned Isolate","suiteID":48,"groupIDs":[66,67],"metadata":{"skip":false,"skipReason":null},"line":9,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/worker/history_worker_test.dart"},"type":"testStart","time":1709}
+{"testID":68,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1752}
+{"test":{"id":69,"name":"HistoryWorkerManager Isolate lifecycle deterministic barrier race: cancels mid-job, then replaces and completes","suiteID":48,"groupIDs":[66,67],"metadata":{"skip":false,"skipReason":null},"line":26,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/worker/history_worker_test.dart"},"type":"testStart","time":1753}
+{"testID":46,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":1777}
+{"group":{"id":70,"suiteID":45,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":null,"column":null,"url":null},"type":"group","time":1777}
+{"test":{"id":71,"name":"App-level success flow: sign in as alice and complete transfer","suiteID":45,"groupIDs":[70],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":173,"root_column":3,"root_url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/widget_test.dart"},"type":"testStart","time":1777}
+{"testID":69,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1794}
+{"test":{"id":72,"name":"HistoryWorkerManager Isolate lifecycle retries once on crash, then exposes WorkerFailedException if persistent","suiteID":48,"groupIDs":[66,67],"metadata":{"skip":false,"skipReason":null},"line":62,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/worker/history_worker_test.dart"},"type":"testStart","time":1794}
+{"testID":72,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1842}
+{"test":{"id":73,"name":"HistoryWorkerManager Isolate lifecycle 20 start/cancel/replace/dispose cycles keep ports and memory bounded","suiteID":48,"groupIDs":[66,67],"metadata":{"skip":false,"skipReason":null},"line":85,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/worker/history_worker_test.dart"},"type":"testStart","time":1842}
+{"testID":62,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":1917}
+{"group":{"id":74,"suiteID":61,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":5,"line":null,"column":null,"url":null},"type":"group","time":1917}
+{"group":{"id":75,"suiteID":61,"parentID":74,"name":"AuthBloc","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":23,"column":3,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/bloc/blocs_test.dart"},"type":"group","time":1917}
+{"test":{"id":76,"name":"AuthBloc restores active session without replaying transfers","suiteID":61,"groupIDs":[74,75],"metadata":{"skip":false,"skipReason":null},"line":153,"column":8,"url":"package:bloc_test/src/bloc_test.dart","root_line":36,"root_column":5,"root_url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/bloc/blocs_test.dart"},"type":"testStart","time":1917}
+{"testID":76,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1940}
+{"test":{"id":77,"name":"AuthBloc logout during slow login prevents stale AuthAuthenticated emission","suiteID":61,"groupIDs":[74,75],"metadata":{"skip":false,"skipReason":null},"line":58,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/bloc/blocs_test.dart"},"type":"testStart","time":1940}
+{"testID":77,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2009}
+{"group":{"id":78,"suiteID":61,"parentID":74,"name":"HistoryBloc","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":79,"column":3,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/bloc/blocs_test.dart"},"type":"group","time":2010}
+{"test":{"id":79,"name":"HistoryBloc mergeItems deduplicates, preserves higher version, and bounds memory","suiteID":61,"groupIDs":[74,78],"metadata":{"skip":false,"skipReason":null},"line":91,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/bloc/blocs_test.dart"},"type":"testStart","time":2010}
+{"testID":79,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2012}
+{"test":{"id":80,"name":"HistoryBloc out-of-order refresh / account switch discards stale alice response","suiteID":61,"groupIDs":[74,78],"metadata":{"skip":false,"skipReason":null},"line":133,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/bloc/blocs_test.dart"},"type":"testStart","time":2012}
+{"testID":80,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2082}
+{"group":{"id":81,"suiteID":61,"parentID":74,"name":"TransferBloc","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":188,"column":3,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/bloc/blocs_test.dart"},"type":"group","time":2082}
+{"test":{"id":82,"name":"TransferBloc double confirmation creates one intent and keeps prior state immutable","suiteID":61,"groupIDs":[74,81],"metadata":{"skip":false,"skipReason":null},"line":198,"column":5,"url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/bloc/blocs_test.dart"},"type":"testStart","time":2082}
+{"testID":82,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2174}
+{"testID":73,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2378}
+{"testID":71,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2907}
+{"test":{"id":83,"name":"App-level recovery flow: lost response shows Unknown then reconciles cleanly","suiteID":45,"groupIDs":[70],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":223,"root_column":3,"root_url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/widget_test.dart"},"type":"testStart","time":2907}
+{"testID":83,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3756}
+{"test":{"id":84,"name":"Large-text accessibility scale (2.0x) renders without overflow","suiteID":45,"groupIDs":[70],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":292,"root_column":3,"root_url":"file:///Users/sabarivasan/andX-task/andx_task/app/test/widget_test.dart"},"type":"testStart","time":3756}
+{"testID":84,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3837}
+{"success":true,"type":"done","time":3850}

@@ -1,0 +1,155 @@
+{
+    "metrics": {
+        "iteration_duration": {
+            "p(90)": 5805.4906946,
+            "p(95)": 5901.520586,
+            "avg": 5006.271344075918,
+            "min": 4005.31296,
+            "med": 5003.802252,
+            "max": 6003.505628
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 1.835789906142166,
+            "min": 0.265208,
+            "med": 1.65525,
+            "max": 9.53125,
+            "p(90)": 2.8393836,
+            "p(95)": 3.4523247999999995
+        },
+        "http_req_receiving": {
+            "avg": 0.11845899792960674,
+            "min": 0.01525,
+            "med": 0.105209,
+            "max": 1.249459,
+            "p(90)": 0.18135020000000002,
+            "p(95)": 0.23633359999999992
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 1449,
+            "value": 0
+        },
+        "http_req_sending": {
+            "p(95)": 0.0948582,
+            "avg": 0.047357567977915765,
+            "min": 0.003375,
+            "med": 0.037042,
+            "max": 2.421375,
+            "p(90)": 0.0713422
+        },
+        "http_req_waiting": {
+            "min": 0.234,
+            "med": 1.482,
+            "max": 9.362959,
+            "p(90)": 2.6177746,
+            "p(95)": 3.239867,
+            "avg": 1.669973340234643
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 100
+        },
+        "checks": {
+            "passes": 1449,
+            "fails": 0,
+            "value": 1
+        },
+        "data_sent": {
+            "count": 202068,
+            "rate": 2372.275664198204
+        },
+        "http_reqs": {
+            "rate": 17.011240955634726,
+            "count": 1449
+        },
+        "http_req_failed{phase:steady-100}": {
+            "passes": 0,
+            "fails": 1204,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_connecting": {
+            "avg": 0.02908198136645963,
+            "min": 0,
+            "med": 0,
+            "max": 4.290084,
+            "p(90)": 0,
+            "p(95)": 0.3018665999999996
+        },
+        "vus_max": {
+            "value": 100,
+            "min": 100,
+            "max": 100
+        },
+        "semantic_correctness": {
+            "passes": 1449,
+            "fails": 0,
+            "thresholds": {
+                "rate==1": false
+            },
+            "value": 1
+        },
+        "http_req_duration": {
+            "avg": 1.835789906142166,
+            "min": 0.265208,
+            "med": 1.65525,
+            "max": 9.53125,
+            "p(90)": 2.8393836,
+            "p(95)": 3.4523247999999995
+        },
+        "data_received": {
+            "count": 13531977,
+            "rate": 158865.2321277482
+        },
+        "http_req_blocked": {
+            "max": 4.387,
+            "p(90)": 0.0206752,
+            "p(95)": 0.39971719999999994,
+            "avg": 0.04726545134575575,
+            "min": 0.001167,
+            "med": 0.009084
+        },
+        "http_req_tls_handshaking": {
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0
+        },
+        "iterations": {
+            "count": 1449,
+            "rate": 17.011240955634726
+        },
+        "http_req_duration{phase:steady-100}": {
+            "avg": 1.8353279958471773,
+            "min": 0.265208,
+            "med": 1.6435209999999998,
+            "max": 9.53125,
+            "p(90)": 2.8829293000000007,
+            "p(95)": 3.471032999999999,
+            "thresholds": {
+                "p(95)<=300": false,
+                "p(99)<=1000": false
+            }
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "status 200 and correct identity/data": {
+                    "name": "status 200 and correct identity/data",
+                    "path": "::status 200 and correct identity/data",
+                    "id": "2aca6bbcbb2a291a31cc6ad2abf2df2e",
+                    "passes": 1449,
+                    "fails": 0
+                }
+            }
+    }
+}
