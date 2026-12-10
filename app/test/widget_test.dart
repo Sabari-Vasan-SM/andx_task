@@ -402,4 +402,69 @@ void main() {
     expect(find.byKey(const Key('transfer_submitting_skeleton')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('Expandable Recent Activity card reveals full details and collapses on second tap', (tester) async {
+    final env = await tester.runAsync(() => _buildTestApp());
+    if (env == null) fail('Failed to build test app');
+    addTearDown(() async {
+      await tester.runAsync(() async {
+        env.scheduler.stop();
+        await env.worker.dispose();
+        await env.db.close();
+      });
+    });
+
+    env.server.transfersByUserAndKey['alice']!['exp-key-1'] = {
+      'id': 'tx-expand-1',
+      'sequence': 10001,
+      'version': 1,
+      'status': 'succeeded',
+      'amountUnits': '1500000',
+      'recipient': '0xabcdef1234567890abcdef1234567890abcdef12',
+      'chainId': 31337,
+      'asset': 'TEST',
+      'idempotencyKey': 'exp-key-1',
+    };
+
+    await tester.pumpWidget(env.app);
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pump();
+
+    await tester.ensureVisible(find.byKey(const Key('open_lab_session_button')));
+    await tester.tap(find.byKey(const Key('open_lab_session_button')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    await tester.tap(find.byKey(const Key('login_alice')));
+    for (var i = 0; i < 30; i++) {
+      await tester.pump();
+      if (find.byKey(const ValueKey('activity_tx-expand-1')).evaluate().isNotEmpty) {
+        break;
+      }
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    }
+
+    final cardFinder = find.byKey(const ValueKey('activity_tx-expand-1'));
+    final detailsFinder = find.byKey(const ValueKey('activity_details_tx-expand-1'));
+    expect(cardFinder, findsOneWidget);
+    expect(detailsFinder, findsNothing);
+
+    await tester.ensureVisible(cardFinder);
+    await tester.tap(cardFinder);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(detailsFinder, findsOneWidget);
+    expect(find.text('0xabcdef1234567890abcdef1234567890abcdef12'), findsOneWidget);
+    expect(find.text('tx-expand-1'), findsOneWidget);
+    expect(find.text('exp-key-1'), findsOneWidget);
+    expect(find.text('1.5 TEST (1500000 units)'), findsOneWidget);
+    expect(find.text('31337'), findsOneWidget);
+
+    // Tap again to collapse.
+    await tester.tap(cardFinder);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(detailsFinder, findsNothing);
+  });
 }

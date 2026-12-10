@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/models/activity_item.dart';
@@ -488,7 +489,7 @@ class _PendingIntentsSection extends StatelessWidget {
   }
 }
 
-class _ActivityTile extends StatelessWidget {
+class _ActivityTile extends StatefulWidget {
   const _ActivityTile({
     super.key,
     required this.item,
@@ -501,55 +502,245 @@ class _ActivityTile extends StatelessWidget {
   final bool isLast;
 
   @override
+  State<_ActivityTile> createState() => _ActivityTileState();
+}
+
+class _ActivityTileState extends State<_ActivityTile> {
+  bool _expanded = false;
+
+  static String _shortenAddress(String address) {
+    if (address.length <= 14) return address;
+    return '${address.substring(0, 6)}...${address.substring(address.length - 4)}';
+  }
+
+  @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final item = widget.item;
     final amount = TransferValidator.formatUnitsString(item.amountUnits);
     final radius = BorderRadius.vertical(
-      top: isFirst ? const Radius.circular(16) : Radius.zero,
-      bottom: isLast ? const Radius.circular(16) : Radius.zero,
+      top: widget.isFirst ? const Radius.circular(16) : Radius.zero,
+      bottom: widget.isLast ? const Radius.circular(16) : Radius.zero,
     );
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AndxColors.surface,
+    return Semantics(
+      button: true,
+      expanded: _expanded,
+      label:
+          'Activity ${item.id}, $amount ${item.asset}, status ${item.status}',
+      child: Material(
+        color: _expanded
+            ? AndxColors.surfaceContainerLow
+            : AndxColors.surface,
         borderRadius: radius,
-        border: Border(
-          top: BorderSide(
-            color: isFirst
-                ? AndxColors.outlineVariant
-                : Colors.transparent,
-          ),
-          left: const BorderSide(color: AndxColors.outlineVariant),
-          right: const BorderSide(color: AndxColors.outlineVariant),
-          bottom: const BorderSide(color: AndxColors.outlineVariant),
-        ),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '$amount ${item.asset}',
-                  style: textTheme.titleMedium?.merge(AndxTheme.tabularStyle),
+        child: InkWell(
+          borderRadius: radius,
+          onTap: () => setState(() => _expanded = !_expanded),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 48),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              borderRadius: radius,
+              border: Border(
+                top: BorderSide(
+                  color: widget.isFirst
+                      ? AndxColors.outlineVariant
+                      : Colors.transparent,
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  'To ${item.recipient} • seq #${item.sequence} (v${item.version})',
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: textTheme.bodySmall?.merge(AndxTheme.tabularStyle),
+                left: const BorderSide(color: AndxColors.outlineVariant),
+                right: const BorderSide(color: AndxColors.outlineVariant),
+                bottom: const BorderSide(color: AndxColors.outlineVariant),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AndxColors.surfaceContainerLow,
+                        border: Border.all(color: AndxColors.outlineVariant),
+                      ),
+                      child: const Icon(
+                        Icons.north_east,
+                        size: 18,
+                        color: AndxColors.onSurface,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '$amount ${item.asset}',
+                            style: textTheme.titleMedium?.merge(
+                              AndxTheme.tabularStyle,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'To ${_shortenAddress(item.recipient)}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: textTheme.bodySmall?.merge(
+                              AndxTheme.tabularStyle,
+                            ),
+                          ),
+                          Text(
+                            'seq #${item.sequence} • v${item.version}',
+                            style: textTheme.labelSmall?.merge(
+                              AndxTheme.tabularStyle,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    _ActivityStatusBadge(status: item.status),
+                    const SizedBox(width: 4),
+                    SizedBox(
+                      width: 32,
+                      height: 48,
+                      child: Icon(
+                        _expanded ? Icons.expand_less : Icons.expand_more,
+                        size: 20,
+                        color: AndxColors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 200),
+                  curve: Curves.easeOut,
+                  child: _expanded
+                      ? Padding(
+                          key: ValueKey('activity_details_${item.id}'),
+                          padding: const EdgeInsets.only(top: 12),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Divider(
+                                height: 1,
+                                thickness: 1,
+                                color: AndxColors.outlineVariant,
+                              ),
+                              const SizedBox(height: 12),
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: _ActivityDetailRow(
+                                      label: 'Recipient',
+                                      value: item.recipient,
+                                    ),
+                                  ),
+                                  IconButton(
+                                    key: Key('copy_recipient_${item.id}'),
+                                    tooltip: 'Copy recipient address',
+                                    constraints: const BoxConstraints(
+                                      minWidth: 48,
+                                      minHeight: 48,
+                                    ),
+                                    onPressed: () {
+                                      Clipboard.setData(
+                                        ClipboardData(text: item.recipient),
+                                      );
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        const SnackBar(
+                                          content: Text(
+                                            'Recipient address copied',
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                    icon: const Icon(
+                                      Icons.copy,
+                                      size: 16,
+                                      color: AndxColors.onSurface,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 6),
+                              _ActivityDetailRow(
+                                label: 'Activity ID',
+                                value: item.id,
+                              ),
+                              if (item.idempotencyKey != null) ...[
+                                const SizedBox(height: 6),
+                                _ActivityDetailRow(
+                                  label: 'Idempotency Key',
+                                  value: item.idempotencyKey!,
+                                ),
+                              ],
+                              const SizedBox(height: 6),
+                              _ActivityDetailRow(
+                                label: 'Amount',
+                                value:
+                                    '$amount ${item.asset} (${item.amountUnits} units)',
+                              ),
+                              const SizedBox(height: 6),
+                              _ActivityDetailRow(
+                                label: 'Chain ID',
+                                value: '${item.chainId}',
+                              ),
+                              const SizedBox(height: 6),
+                              _ActivityDetailRow(
+                                label: 'Sequence & Version',
+                                value:
+                                    'seq #${item.sequence} (v${item.version})',
+                              ),
+                              const SizedBox(height: 6),
+                              _ActivityDetailRow(
+                                label: 'Status',
+                                value: item.status,
+                              ),
+                            ],
+                          ),
+                        )
+                      : const SizedBox.shrink(),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 12),
-          _ActivityStatusBadge(status: item.status),
-        ],
+        ),
       ),
+    );
+  }
+}
+
+class _ActivityDetailRow extends StatelessWidget {
+  const _ActivityDetailRow({required this.label, required this.value});
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: textTheme.labelSmall?.copyWith(
+            color: AndxColors.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          value,
+          style: textTheme.bodySmall
+              ?.copyWith(color: AndxColors.onSurface)
+              .merge(AndxTheme.tabularStyle),
+        ),
+      ],
     );
   }
 }
