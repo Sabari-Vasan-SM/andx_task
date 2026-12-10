@@ -1,0 +1,60 @@
+{
+  "device": {
+    "serial": "emulator-5554",
+    "model": "sdk_gphone16k_arm64",
+    "androidVersion": "17",
+    "sdk": "37",
+    "buildMode": "profile"
+  },
+  "startup": {
+    "cold": {
+      "launchState": "COLD",
+      "totalTimeMs": 1461,
+      "waitTimeMs": 1464
+    },
+    "warm": {
+      "launchState": "UNKNOWN",
+      "totalTimeMs": null,
+      "waitTimeMs": 60
+    },
+    "resumeFromBackground": {
+      "launchState": "UNKNOWN",
+      "totalTimeMs": null,
+      "waitTimeMs": 96
+    }
+  },
+  "workload": {
+    "scrollSwipes": 25,
+    "refreshAndNavigationCycles": 20
+  },
+  "frameTimings": {
+    "totalFrames": 650,
+    "jankyFramesOver16_67ms": 0,
+    "jankyPercent": 0.0,
+    "p50Ms": 0.01,
+    "p90Ms": 0.76,
+    "p95Ms": 1.24,
+    "p99Ms": 2.94,
+    "maxMs": 16.42
+  },
+  "memory": {
+    "initial": {
+      "totalPssKb": 128608,
+      "totalRssKb": 263088,
+      "nativeHeapPssKb": 32786,
+      "dalvikHeapPssKb": 6211
+    },
+    "afterScroll": {
+      "totalPssKb": 131001,
+      "totalRssKb": 265792,
+      "nativeHeapPssKb": 35362,
+      "dalvikHeapPssKb": 1979
+    },
+    "afterCyclesAndResume": {
+      "totalPssKb": 150352,
+      "totalRssKb": 285536,
+      "nativeHeapPssKb": 39266,
+      "dalvikHeapPssKb": 3899
+    }
+  }
+}

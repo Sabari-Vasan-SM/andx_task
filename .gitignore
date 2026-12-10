@@ -1,0 +1,6 @@
+*.apk
+*.mp4
+artifacts/
+.env
+app/build/
+app/.dart_tool/

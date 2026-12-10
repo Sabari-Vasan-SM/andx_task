@@ -14,4 +14,4 @@
 - [x] **Tests & Mutation Evidence**: 45/45 tests passing (`evidence/flutter_test_results.jsonl`, `evidence/mobile_test_summary.json`), intentional mutation failure captured (`evidence/mutation_test_failure.txt`).
 - [x] **Load Evidence (`LOAD-TESTING.txt`)**: `baseline` (100 VUs), `arrival` (100/s), `write-contention` (`same-key`, `competing-keys`), `reconnect-burst` (`fixed` vs `backoff`) archived in `evidence/load/summary.json`.
 - [x] **Documentation**: `README.md`, `REPORT.md` (`<=1,800` words), `AI_USAGE.md`, `submission.json`, `DEMO_CHECKLIST.md`, `SUBMISSION_CHECKLIST.md`.
-- [ ] **Manual Host Steps**: Capture 3–5 minute screen recording on an Android emulator following `DEMO_CHECKLIST.md` and capture live device profile-mode FPS trace when `adb`/emulator is available.
+- [x] **Live Emulator Profiling & Recording**: `profile`-mode frame/memory trace on `emulator-5554` (`evidence/device_profile.json`), OS `am force-stop` process-death recovery (`evidence/process_death_log.txt`), screen recording (`evidence/demo.mp4`), and clean APK (`artifacts/app-debug.apk`).
