@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -11,6 +12,8 @@ import 'package:andx_transfer/data/storage/secure_token_store.dart';
 import 'package:andx_transfer/data/workers/history_worker.dart';
 import 'package:andx_transfer/domain/models/activity_item.dart';
 import 'package:andx_transfer/domain/models/transfer_intent.dart';
+import 'package:andx_transfer/presentation/theme/andx_theme.dart';
+import 'package:andx_transfer/presentation/widgets/skeleton_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -28,6 +31,7 @@ class _WidgetLabServer {
   };
   int seq = 10000;
   bool dropAfterCommitOnce = false;
+  Completer<void>? accountGate;
 
   MockClient client() {
     return MockClient((request) async {
@@ -50,6 +54,9 @@ class _WidgetLabServer {
         return http.Response(jsonEncode({'code': 'ACCESS_INVALID'}), 401);
       }
       if (path == '/v1/account') {
+        if (accountGate != null) {
+          await accountGate!.future;
+        }
         return http.Response(
           jsonEncode({
             'userId': userId,
@@ -185,6 +192,12 @@ void main() {
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await tester.pump();
 
+    // Tap through Splash -> Session screen
+    await tester.ensureVisible(find.byKey(const Key('open_lab_session_button')));
+    await tester.tap(find.byKey(const Key('open_lab_session_button')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
     await tester.tap(find.byKey(const Key('login_alice')));
     for (var i = 0; i < 30; i++) {
       await tester.pump();
@@ -236,6 +249,12 @@ void main() {
     await tester.pumpWidget(env.app);
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await tester.pump();
+
+    // Tap through Splash -> Session screen
+    await tester.ensureVisible(find.byKey(const Key('open_lab_session_button')));
+    await tester.tap(find.byKey(const Key('open_lab_session_button')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
 
     await tester.tap(find.byKey(const Key('login_alice')));
     for (var i = 0; i < 30; i++) {
@@ -308,7 +327,144 @@ void main() {
     );
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await tester.pump();
+    expect(find.byKey(const Key('open_lab_session_button')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('open_lab_session_button')));
+    await tester.tap(find.byKey(const Key('open_lab_session_button')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
     expect(find.byKey(const Key('login_alice')), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Splash screen & skeleton loading placeholders render cleanly', (tester) async {
+    final env = await tester.runAsync(() => _buildTestApp());
+    if (env == null) fail('Failed to build test app');
+    addTearDown(() async {
+      await tester.runAsync(() async {
+        env.scheduler.stop();
+        await env.worker.dispose();
+        await env.db.close();
+      });
+    });
+
+    env.server.accountGate = Completer<void>();
+
+    await tester.pumpWidget(env.app);
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pump();
+
+    // Splash screen assertions
+    expect(find.text('ANDX Lab'), findsOneWidget);
+    expect(find.text('chainId 31337'), findsOneWidget);
+    expect(find.byKey(const Key('open_lab_session_button')), findsOneWidget);
+
+    await tester.ensureVisible(find.byKey(const Key('open_lab_session_button')));
+    await tester.tap(find.byKey(const Key('open_lab_session_button')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    // Sign in while /v1/account is gated -> skeleton placeholders must show
+    await tester.tap(find.byKey(const Key('login_alice')));
+    for (var i = 0; i < 15; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+      if (find.byKey(const Key('account_balance_skeleton')).evaluate().isNotEmpty) {
+        break;
+      }
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
+    }
+    expect(find.byKey(const Key('account_balance_skeleton')), findsOneWidget);
+    expect(find.byKey(const Key('history_list_skeleton')), findsOneWidget);
+
+    // Release gate -> skeletons replaced by real balance
+    env.server.accountGate!.complete();
+    for (var i = 0; i < 30; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+      if (find.text('1000000 TEST').evaluate().isNotEmpty) break;
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
+    }
+    expect(find.byKey(const Key('account_balance_skeleton')), findsNothing);
+    expect(find.text('1000000 TEST'), findsOneWidget);
+  });
+
+  testWidgets('TransferSubmittingSkeleton renders cleanly in monochrome theme', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AndxTheme.light(),
+        home: const Scaffold(
+          body: Padding(
+            padding: EdgeInsets.all(16),
+            child: TransferSubmittingSkeleton(),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.byKey(const Key('transfer_submitting_skeleton')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Expandable Recent Activity card reveals full details and collapses on second tap', (tester) async {
+    final env = await tester.runAsync(() => _buildTestApp());
+    if (env == null) fail('Failed to build test app');
+    addTearDown(() async {
+      await tester.runAsync(() async {
+        env.scheduler.stop();
+        await env.worker.dispose();
+        await env.db.close();
+      });
+    });
+
+    env.server.transfersByUserAndKey['alice']!['exp-key-1'] = {
+      'id': 'tx-expand-1',
+      'sequence': 10001,
+      'version': 1,
+      'status': 'succeeded',
+      'amountUnits': '1500000',
+      'recipient': '0xabcdef1234567890abcdef1234567890abcdef12',
+      'chainId': 31337,
+      'asset': 'TEST',
+      'idempotencyKey': 'exp-key-1',
+    };
+
+    await tester.pumpWidget(env.app);
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pump();
+
+    await tester.ensureVisible(find.byKey(const Key('open_lab_session_button')));
+    await tester.tap(find.byKey(const Key('open_lab_session_button')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    await tester.tap(find.byKey(const Key('login_alice')));
+    for (var i = 0; i < 30; i++) {
+      await tester.pump();
+      if (find.byKey(const ValueKey('activity_tx-expand-1')).evaluate().isNotEmpty) {
+        break;
+      }
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    }
+
+    final cardFinder = find.byKey(const ValueKey('activity_tx-expand-1'));
+    final detailsFinder = find.byKey(const ValueKey('activity_details_tx-expand-1'));
+    expect(cardFinder, findsOneWidget);
+    expect(detailsFinder, findsNothing);
+
+    await tester.ensureVisible(cardFinder);
+    await tester.tap(cardFinder);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(detailsFinder, findsOneWidget);
+    expect(find.text('0xabcdef1234567890abcdef1234567890abcdef12'), findsOneWidget);
+    expect(find.text('tx-expand-1'), findsOneWidget);
+    expect(find.text('exp-key-1'), findsOneWidget);
+    expect(find.text('1.5 TEST (1500000 units)'), findsOneWidget);
+    expect(find.text('31337'), findsOneWidget);
+
+    // Tap again to collapse.
+    await tester.tap(cardFinder);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(detailsFinder, findsNothing);
   });
 }

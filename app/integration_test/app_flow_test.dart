@@ -52,6 +52,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(find.byKey(const Key('open_lab_session_button')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('open_lab_session_button')));
+    await tester.pumpAndSettle();
+
     expect(find.byKey(const Key('login_alice')), findsOneWidget);
     expect(find.byKey(const Key('login_bob')), findsOneWidget);
   });

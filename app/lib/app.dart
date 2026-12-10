@@ -18,6 +18,8 @@ import 'presentation/blocs/history/history_bloc.dart';
 import 'presentation/blocs/transfer/transfer_bloc.dart';
 import 'presentation/screens/account_history_screen.dart';
 import 'presentation/screens/session_screen.dart';
+import 'presentation/screens/splash_screen.dart';
+import 'presentation/theme/andx_theme.dart';
 
 class AndxApp extends StatefulWidget {
   const AndxApp({
@@ -27,6 +29,7 @@ class AndxApp extends StatefulWidget {
     required this.config,
     this.connectivityStream,
     this.onRegisterCallbacks,
+    this.showSplashOnStart = true,
   });
 
   final TransferRepository repository;
@@ -38,6 +41,7 @@ class AndxApp extends StatefulWidget {
     required void Function(TransferIntent intent) onIntentUpdated,
     required void Function(String accountId, ActivityItem item) onTransferSucceeded,
   })? onRegisterCallbacks;
+  final bool showSplashOnStart;
 
   @override
   State<AndxApp> createState() => _AndxAppState();
@@ -48,10 +52,12 @@ class _AndxAppState extends State<AndxApp> with WidgetsBindingObserver {
   late final HistoryBloc _historyBloc;
   late final TransferBloc _transferBloc;
   StreamSubscription<List<ConnectivityResult>>? _connectivitySub;
+  late bool _showSplash;
 
   @override
   void initState() {
     super.initState();
+    _showSplash = widget.showSplashOnStart;
     WidgetsBinding.instance.addObserver(this);
 
     _authBloc = AuthBloc(
@@ -146,16 +152,24 @@ class _AndxAppState extends State<AndxApp> with WidgetsBindingObserver {
         },
         child: MaterialApp(
           title: 'ANDX Transfer',
-          theme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
-            useMaterial3: true,
-          ),
+          theme: AndxTheme.light(),
           home: BlocBuilder<AuthBloc, AuthState>(
             buildWhen: (prev, curr) =>
-                (prev is AuthAuthenticated) != (curr is AuthAuthenticated),
+                (prev is AuthAuthenticated) != (curr is AuthAuthenticated) ||
+                prev.runtimeType != curr.runtimeType,
             builder: (context, state) {
               if (state is AuthAuthenticated) {
                 return const AccountHistoryScreen();
+              }
+              if (_showSplash &&
+                  (state is AuthInitial ||
+                      (state is AuthUnauthenticated &&
+                          state.message == null))) {
+                return SplashScreen(
+                  onOpenSession: () {
+                    setState(() => _showSplash = false);
+                  },
+                );
               }
               return const SessionScreen();
             },

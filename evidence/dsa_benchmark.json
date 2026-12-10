@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10T13:42:03.459542Z",
+  "timestamp": "2026-12-10T14:13:34.067575Z",
   "hardware": {
     "os": "macos",
     "osVersion": "Version 27.2.1 (Build 26B131)",
@@ -13,43 +13,43 @@
       "liveEntries": 10000,
       "seed": 20261210,
       "insertOps": 10000,
-      "insertMs": 35.787,
-      "peekUs": 59,
+      "insertMs": 10.127,
+      "peekUs": 22,
       "popDueAllOps": 10000,
-      "popDueAllMs": 12.489,
-      "currentRssBytes": 143802368,
-      "maxRssBytes": 146341888
+      "popDueAllMs": 7.459,
+      "currentRssBytes": 144523264,
+      "maxRssBytes": 145276928
     },
     "live_100k": {
       "liveEntries": 100000,
       "seed": 20261211,
       "insertOps": 100000,
-      "insertMs": 61.124,
-      "peekUs": 9,
+      "insertMs": 54.528,
+      "peekUs": 3,
       "popDueAllOps": 100000,
-      "popDueAllMs": 148.606,
-      "currentRssBytes": 153763840,
-      "maxRssBytes": 169558016
+      "popDueAllMs": 118.608,
+      "currentRssBytes": 165412864,
+      "maxRssBytes": 170475520
     },
     "reschedules_and_cancels_100k": {
       "initialLiveEntries": 100000,
       "rescheduleOps": 100000,
-      "rescheduleMs": 124.104,
+      "rescheduleMs": 101.107,
       "cancelOps": 100000,
       "cancelledCount": 100000,
-      "cancelMs": 83.418,
-      "maxRssBytes": 169558016
+      "cancelMs": 55.251,
+      "maxRssBytes": 170475520
     },
     "churn_10_ids": {
       "distinctIds": 10,
       "upsertOps": 100000,
-      "elapsedMs": 53.799,
+      "elapsedMs": 48.115,
       "finalQueueSize": 10,
-      "rssBeforeBytes": 144965632,
-      "rssAfterBytes": 146046976,
-      "rssDeltaBytes": 1081344,
-      "maxRssBytes": 169558016
+      "rssBeforeBytes": 147881984,
+      "rssAfterBytes": 148439040,
+      "rssDeltaBytes": 557056,
+      "maxRssBytes": 170475520
     }
   },
-  "peakMemoryBytes": 169558016
+  "peakMemoryBytes": 170475520
 }
