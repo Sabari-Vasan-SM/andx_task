@@ -1,6 +1,6 @@
 # ANDX Mobile Transfer — Scenario Execution & Recording Guide
 
-Step-by-step runbook for executing and recording all required product, fault-recovery, isolation, and test scenarios on `emulator-5554` with Dockerized `mock-api`.
+Step-by-step runbook for executing and recording all required product, fault-recovery, isolation, and test scenarios on `emulator-5554` with Dockerized `mock-api` and `artifacts/app-release.apk` (`20.2 MB`).
 
 ---
 
@@ -11,17 +11,11 @@ Run in your terminal from the repository root:
 ```bash
 cd /Users/sabarivasan/andX-task/andx_task
 export PATH="$HOME/Library/Android/sdk/platform-tools:$PATH"
-
-# 1. Reset Docker mock-api DB and seed deterministic accounts
 make reset && make seed
-
-# 2. Verify alice starts with 0 transfers (1,000,000 TEST = 1000000000000 units)
 curl -s "http://127.0.0.1:8080/__lab__/stats?userId=alice"
-
-# 3. Clear app storage on emulator-5554, ensure release APK is installed, and launch
 adb -s emulator-5554 shell pm clear com.andx.andx_transfer
 adb -s emulator-5554 install -r artifacts/app-release.apk
-adb -s emulator-5554 shell am start -n com.andx.andx_transfer/.MainActivity
+adb -s emulator-5554 shell am start -n "com.andx.andx_transfer/.MainActivity"
 ```
 
 **Expected Output:**
@@ -76,9 +70,15 @@ adb -s emulator-5554 shell am start -n com.andx.andx_transfer/.MainActivity
 3. **UI Action:** Tap **Confirm & Send**.
    - *Expected:* Intent persists atomically to SQLite and shows **Queued / Pending** (never false success).
 4. **Restore Connectivity:**
-   - **Option A:** `adb -s emulator-5554 shell cmd connectivity airplane-mode disable`
-   - **Option B:** `docker compose unpause mock-api`
-5. **UI & Terminal Check:** Wait a few seconds (or tap **Retry Now** / return to Account screen and tap **Refresh**):
+   - **Option A:**
+     ```bash
+     adb -s emulator-5554 shell cmd connectivity airplane-mode disable
+     ```
+   - **Option B:**
+     ```bash
+     docker compose unpause mock-api
+     ```
+5. **UI & Terminal Check:** Wait a few seconds (or tap **Retry** / return to Account screen and tap **Refresh**):
    ```bash
    curl -s "http://127.0.0.1:8080/__lab__/stats?userId=alice"
    ```
@@ -106,7 +106,7 @@ adb -s emulator-5554 shell am start -n com.andx.andx_transfer/.MainActivity
    curl -s -X POST http://127.0.0.1:8080/__lab__/fault \
      -H 'Content-Type: application/json' \
      -d '{"userId":"alice","mode":"none"}'
-   adb -s emulator-5554 shell am start -n com.andx.andx_transfer/.MainActivity
+   adb -s emulator-5554 shell am start -n "com.andx.andx_transfer/.MainActivity"
    ```
 5. **UI & Terminal Check:**
    ```bash
@@ -126,20 +126,21 @@ adb -s emulator-5554 shell am start -n com.andx.andx_transfer/.MainActivity
 
 ## 6. Scenario 6: Automated Tests, DSA CLI & Mutation Evidence
 
-Run in terminal from `/Users/sabarivasan/andX-task/andx_task/`:
+Run the full Flutter & DSA test suite (`49/49` passed, exit `0`):
 
 ```bash
-# 1. Full Flutter & DSA suite (48 tests)
 make test
-
-# 2. IndexedPriorityQueue JSON-lines CLI smoke test
-printf '{"op":"upsert","entry":{"id":"tx:1","dueMs":200,"priority":1}}\n{"op":"peek"}\n{"op":"size"}\n' | make -s dsa
-
-# 3. Inspect intentional mutation test failure (proves key-reuse test catches duplicate debits)
-cat evidence/mutation_test_failure.txt
 ```
 
-**Expected Output:**
-- `make test`: `All tests passed!` (`48/48` passed, exit `0`).
-- `make -s dsa`: Clean stdout JSON-lines (`null`, `{"id":"tx:1","dueMs":200,"priority":1}`, `1`).
-- `mutation_test_failure.txt`: Shows `Expected: <1>, Actual: <2>` when key reuse was intentionally broken before restoration.
+Run the `IndexedPriorityQueue` JSON-lines CLI smoke test (expects `null`, `{"id":"tx:1","dueMs":200,"priority":1}`, `1`):
+
+```bash
+printf '{"op":"upsert","entry":{"id":"tx:1","dueMs":200,"priority":1}}\n{"op":"peek"}\n{"op":"size"}\n' \
+  | make -s dsa
+```
+
+Inspect the intentional mutation test failure (`Expected: <1>, Actual: <2>` when key reuse was broken before restoration):
+
+```bash
+cat evidence/mutation_test_failure.txt
+```
