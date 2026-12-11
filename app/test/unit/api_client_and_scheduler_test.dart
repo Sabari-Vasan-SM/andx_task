@@ -467,5 +467,43 @@ void main() {
       expect(await db.getAllIntentsForAccount('bob'), isEmpty);
       expect(server.transfersByUserAndKey['bob'], isEmpty);
     });
+
+    test('Manual retry resets session attempt limit after 5 failed attempts and succeeds', () async {
+      server.offline = true;
+      await repo.confirmAndQueueIntent(
+        accountId: 'alice',
+        recipient: recipient,
+        chainId: 31337,
+        amountUnits: '1000000',
+        idempotencyKey: 'cap-k1',
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+
+      // Exhaust maxSessionAttempts (5).
+      for (var i = 0; i < 4; i++) {
+        fakeNowMs += 35000;
+        await scheduler.flushDue();
+        await Future<void>.delayed(const Duration(milliseconds: 30));
+      }
+
+      // A 6th enqueue without resetSessionAttempts hits SESSION_ATTEMPT_LIMIT.
+      final afterFive = await db.getIntentByKey('cap-k1');
+      expect(afterFive?.attemptCount, 5);
+      await scheduler.enqueue(afterFive!.copyWith(nextRetryAtMs: fakeNowMs));
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+
+      final paused = await db.getIntentByKey('cap-k1');
+      expect(paused?.status, IntentStatus.unknown);
+      expect(paused?.lastErrorCode, 'SESSION_ATTEMPT_LIMIT');
+
+      // Come back online and tap manual Retry.
+      server.offline = false;
+      await repo.retryIntentManually(paused!);
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+
+      final resolved = await db.getIntentByKey('cap-k1');
+      expect(resolved?.status, IntentStatus.succeeded);
+      expect(server.transfersByUserAndKey['alice']!.length, 1);
+    });
   });
 }

@@ -87,8 +87,15 @@ class RetryScheduler {
   }
 
   /// Enqueues or updates a durable intent in the active session's queue.
-  Future<void> enqueue(TransferIntent intent, {int priority = 2}) async {
+  Future<void> enqueue(
+    TransferIntent intent, {
+    int priority = 2,
+    bool resetSessionAttempts = false,
+  }) async {
     if (_activeAccountId != intent.accountId) return;
+    if (resetSessionAttempts) {
+      _sessionAttempts.remove(intent.idempotencyKey);
+    }
     final now = _nowMs();
     final due = intent.nextRetryAtMs > 0 ? intent.nextRetryAtMs : now;
     _queue.upsert(

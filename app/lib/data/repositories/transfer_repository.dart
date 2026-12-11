@@ -128,7 +128,7 @@ class TransferRepository {
       clearErrorMessage: true,
     );
     await database.upsertIntent(updated);
-    await scheduler.enqueue(updated, priority: 0);
+    await scheduler.enqueue(updated, priority: 0, resetSessionAttempts: true);
   }
 
   Future<void> startRecoveryForAccount(String userId) {
