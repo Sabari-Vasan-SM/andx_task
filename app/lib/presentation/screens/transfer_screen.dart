@@ -253,7 +253,9 @@ class _TransferScreenState extends State<TransferScreen> {
                     height: 52,
                     child: FilledButton(
                       key: const Key('confirm_transfer_button'),
-                      onPressed: state.isConfirming || !state.isDraftValid
+                      onPressed: state.isConfirming ||
+                              !state.isDraftValid ||
+                              state.activeIntent != null
                           ? null
                           : () {
                               context.read<TransferBloc>().add(

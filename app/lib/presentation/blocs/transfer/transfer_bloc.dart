@@ -235,7 +235,9 @@ class TransferBloc extends Bloc<TransferEvent, TransferState> {
   ) async {
     final userId = state.accountId;
     final gen = state.generation;
-    if (userId == null || state.isConfirming) return;
+    if (userId == null || state.isConfirming || state.activeIntent != null) {
+      return;
+    }
 
     final addrRes = TransferValidator.validateEvmAddress(state.draftRecipient);
     final amtRes = TransferValidator.validateAmount(state.draftAmountText);
